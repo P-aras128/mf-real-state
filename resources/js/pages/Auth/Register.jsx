@@ -7,7 +7,6 @@ export default function Register() {
         email: '',
         password: '',
         password_confirmation: '',
-        admin_code: '', 
     });
 
     const submit = (e) => {
@@ -57,11 +56,6 @@ export default function Register() {
                             <input type="password" value={data.password_confirmation} onChange={(e) => setData('password_confirmation', e.target.value)} className="mt-1 w-full border border-gray-300 rounded-full px-4 py-3 text-sm outline-none focus:border-black" placeholder="••••••••" />
                             {errors.password_confirmation && <p className="text-red-500 text-xs mt-1">{errors.password_confirmation}</p>}
                         </div>
-                        <div>
-    <label className="text-[12px] font-semibold">Admin Code (Optional)</label>
-    <input type="text" value={data.admin_code} onChange={(e) => setData('admin_code', e.target.value)} className="mt-1 w-full border border-gray-300 rounded-full px-4 py-3 text-sm outline-none focus:border-black" placeholder="Agar Admin ho to code likho" />
-</div> 
-
                         <button disabled={processing} className="w-full bg-black text-white text-sm px-6 py-3 rounded-full font-medium hover:opacity-90">
                             {processing ? 'Creating...' : 'Create Account'}
                         </button>

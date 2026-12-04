@@ -2,25 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use Inertia\Inertia;
+use Illuminate\Http\RedirectResponse;
 
 class DashboardController extends Controller
 {
-    public function index()
+    public function index(): RedirectResponse
     {
-        $user = auth()->user();
-
-        // ADMIN -> Admin Dashboard
-        if ($user->role === 'admin') {
-            return redirect()->route('admin.dashboard');
-        }
-
-        // USER -> User Dashboard
-        if ($user->role === 'user') {
-            return Inertia::render('User/Dashboard');
-        }
-
-        // PURANA CODE - Wesa ka wesa
-        return Inertia::render('Dashboard');
+        return redirect()->route('admin.dashboard');
     }
 } 

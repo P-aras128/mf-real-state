@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 
 const properties = [
     { img: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800", price: "$4,999", beds: "3 Bed", baths: "2 Bath" },
@@ -10,15 +10,27 @@ const properties = [
 ];
 
 export default function Landing() {
+    const user = usePage().props.auth?.user;
+
     return (
         <div className="min-h-screen bg-white text-black font-sans">
             {/* NAVBAR */}
             <nav className="flex justify-between items-center px-6 md:px-12 py-4 max-w-7xl mx-auto">
                 <h1 className="text-xl font-black tracking-tight">⬢ BRIX</h1>
-                <div className="hidden md:flex gap-6 text-[13px] font-medium">
-                    <a href="#">Properties</a><a href="#">Agents</a><a href="#">Resources</a><a href="#">About</a><a href="#">Contact</a>
+                <div className="hidden md:flex items-center gap-6 text-[13px] font-medium">
+                    <Link href="/">Home</Link>
+                    <Link href={route('properties')}>Properties</Link>
+                    <a href="#about">About Us</a>
+                    <a href="#contact">Contact Us</a>
+                    {user ? (
+                        <Link href={route('dashboard')} className="bg-black text-white px-4 py-2 rounded-full">Dashboard</Link>
+                    ) : (
+                        <>
+                            <Link href={route('login')}>Login</Link>
+                            <Link href={route('register')} className="bg-black text-white px-4 py-2 rounded-full">Register</Link>
+                        </>
+                    )}
                 </div>
-                <Link href="/register" className="bg-black text-white text-[12px] px-4 py-2 rounded-full font-semibold">Start your inquiry</Link>
             </nav>
 
             {/* HERO - Buy Sell Rent */}
@@ -32,7 +44,7 @@ export default function Landing() {
             </div>
 
             {/* TRUST + STATS */}
-            <div className="max-w-7xl mx-auto px-6 md:px-12 py-10 grid md:grid-cols-2 gap-10">
+            <div id="about" className="max-w-7xl mx-auto px-6 md:px-12 py-10 grid md:grid-cols-2 gap-10">
                 <div>
                     <span className="text-2xl">✦</span>
                     <p className="text-lg md:text-xl leading-snug mt-2 font-medium">Built on trust and long-term relationships, we guide our clients through every stage of their <b>real estate journey.</b> <span className="text-gray-400">From first-time buyers to seasoned investors, we deliver results that matter.</span></p>
@@ -99,7 +111,7 @@ export default function Landing() {
                 <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600" className="w-full h-[280px] object-cover opacity-80" />
             </div>
 
-            <footer className="text-center py-6 text-xs text-gray-400">© 2026 BRIX Real Estate - All Rights Reserved</footer>
+            <footer id="contact" className="text-center py-6 text-xs text-gray-400">© 2026 BRIX Real Estate - All Rights Reserved</footer>
         </div>
     );
 } 

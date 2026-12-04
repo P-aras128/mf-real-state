@@ -34,7 +34,7 @@ class RegisteredUserController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|lowercase|email|max:255|unique:'.User::class,
-            'phone' => 'required|string|max:20',
+            'phone' => 'nullable|string|max:20',
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
@@ -42,20 +42,15 @@ class RegisteredUserController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'phone' => $request->phone,
-           'role' => $request->admin_code === 'ADMIN123' ? 'admin' : 'user', 
+            'role' => 'admin',
             'password' => Hash::make($request->password),
         ]);
 
         event(new Registered($user));
 
         Auth::login($user);
+        $request->session()->regenerate();
 
- 
-        // Agar admin hai to /admin pe bhejo
-if (auth()->user()->role === 'admin') {
-    return redirect('/admin');
-}
-// Warna normal user ko /dashboard pe bhejo
-return redirect('/dashboard'); 
+        return redirect()->route('admin.dashboard');
     }
 } 

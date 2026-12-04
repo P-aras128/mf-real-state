@@ -10,7 +10,16 @@ use Inertia\Inertia;
 
 Route::get('/', function () {
     return Inertia::render('Landing');
-});
+})->name('home');
+
+Route::get('/properties', function () {
+    return Inertia::render('Public/Properties', [
+        'properties' => Property::with('media')
+            ->where('status', 'active')
+            ->latest()
+            ->get(),
+    ]);
+})->name('properties');
 
 Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware('auth')
@@ -20,25 +29,24 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-});
-
-Route::get('/become-admin', function () {
-    return Inertia::render('BecomeAdmin');
-})->middleware('auth');
-
-Route::post('/become-admin', function () {
-    if (request('code') === 'ADMIN123') {
-        auth()->user()->update(['role' => 'admin']);
-        return redirect('/admin/pin');
-    }
-    return back()->withErrors(['code' => 'Ghalat Code hai!']);
-})->middleware('auth');
-
-Route::middleware('auth')->group(function () {
 
     Route::get('/admin/dashboard', function () {
-        return Inertia::render('Admin/Dashboard');
+        return Inertia::render('Admin/Dashboard', [
+            'stats' => fn () => [
+                'properties' => [
+                    'total' => Property::count(),
+                    'active' => Property::where('status', 'active')->count(),
+                ],
+                'sellers' => [
+                    'total' => Seller::count(),
+                    'active' => Seller::where('status', 'active')->count(),
+                ],
+            ],
+        ]);
     })->name('admin.dashboard');
+});
+
+Route::middleware(['auth', 'role:admin'])->group(function () {
 
     Route::get('/admin/profile', function () {
         return Inertia::render('Admin/Profile');

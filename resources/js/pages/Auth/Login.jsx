@@ -20,7 +20,7 @@ export default function Login({ status, canResetPassword }) {
             {/* NAVBAR - Landing jaisa */}
             <nav className="flex justify-between items-center px-6 md:px-12 py-4 max-w-7xl mx-auto">
                 <Link href="/" className="text-xl font-black tracking-tight">⬢ BRIX</Link>
-                <Link href="/register" className="bg-black text-white text-[12px] px-4 py-2 rounded-full font-semibold">Start your inquiry</Link>
+                <Link href="/register" className="bg-black text-white text-[12px] px-4 py-2 rounded-full font-semibold">Register</Link>
             </nav>
 
             <div className="max-w-7xl mx-auto px-6 md:px-12 pt-10 pb-16 flex flex-col items-center">
