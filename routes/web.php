@@ -4,6 +4,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\DashboardController;
 use App\Models\Property;
 use App\Models\Seller;
+use App\Models\Purchaser;
 use App\Models\PropertyMedia; // 👈 NAYA - MEDIA KE LIYE
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -267,6 +268,32 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
             'is_verified' => request('is_verified', 1), 'status' => request('status', 'active'),
         ]);
         return redirect('/admin/sellers');
+    });
+
+    // ===== PURCHASERS =====
+    Route::get('/admin/purchasers', function () {
+        return Inertia::render('Admin/Purchasers', [
+            'purchasers' => Purchaser::latest()->get(),
+        ]);
+    })->name('admin.purchasers');
+
+    // Purchaser page se direct purchaser add karne wala
+    Route::post('/admin/purchasers', function () {
+        request()->validate([
+            'full_name' => 'required|string',
+            'email' => 'required|email|unique:purchasers,email',
+            'phone' => 'required|string',
+        ]);
+        Purchaser::create([
+            'full_name' => request('full_name'), 'email' => request('email'),
+            'phone' => request('phone'), 'whatsapp' => request('whatsapp'),
+            'password' => \Hash::make(request('password', 'password')),
+            'purchaser_type' => request('purchaser_type', 'individual'),
+            'cnic' => request('cnic'), 'company_name' => request('company_name'),
+            'office_address' => request('office_address'), 'city' => request('city'),
+            'is_verified' => request('is_verified', 1), 'status' => request('status', 'active'),
+        ]);
+        return redirect('/admin/purchasers');
     });
 
     Route::get('/admin/pin', function () {

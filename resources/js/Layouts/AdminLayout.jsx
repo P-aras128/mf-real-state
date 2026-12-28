@@ -23,7 +23,7 @@ const MENU = [
     { name: 'Dashboard', href: '/admin/dashboard', icon: LayoutDashboard },
     { name: 'Properties', href: '/admin/properties', icon: Building2 },
     { name: 'Sellers', href: '/admin/sellers', icon: Store },
-    { name: 'Users', href: '/admin/users', icon: Users },
+    { name: 'Purchasers', href: '/admin/purchasers', icon: Users },
     { name: 'Inquiries', href: '/admin/inquiries', icon: MessageSquare },
     { name: 'Reports', href: '/admin/reports', icon: BarChart3 },
 ];
@@ -185,4 +185,4 @@ export default function AdminLayout({ children, title = 'Dashboard' }) {
             </div>
         </div>
     );
-}
+} 
